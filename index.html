@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenis Club Sun Wrapped 2026</title>
+<meta name="claude:search" content="Un recap interactiv al sezonului de tenis al unui club de copii, în stilul poveștilor de final de an: apeși ca să treci la următorul card. Are quiz-uri, carduri care se întorc, teancuri de poze, un joc cu mingi de tenis, un panou cu poze pe care le tragi cu degetul, cifrele anului, debuturi, locuri 1, podiumuri, recorduri și echipa întreagă, cu animații 3D și confetti.">
+<style>
+@font-face{font-family:A;font-weight:600;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:A;font-weight:800;src:url(fonts/archivo-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:A;font-weight:900;src:url(fonts/archivo-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:A;font-weight:600;src:url(fonts/archivo-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:A;font-weight:800;src:url(fonts/archivo-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:A;font-weight:900;src:url(fonts/archivo-latin-ext-900-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF}
+:root{color-scheme:dark;--u:1;--h:960px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0e0c0a;color:#f7f1e6;font-family:A,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#frame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#0e0c0a;border-radius:calc(var(--u)*26px);box-shadow:0 30px 80px rgba(0,0,0,.6);touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+#frame.full{border-radius:0}
+#stage{position:absolute;inset:0;perspective:calc(var(--u)*1500px)}
+.s{position:absolute;inset:0;padding:calc(var(--u)*72px) calc(var(--u)*40px) calc(var(--u)*48px);display:flex;flex-direction:column;gap:calc(var(--u)*16px);overflow:hidden;visibility:hidden;backface-visibility:hidden;--tx:0;--ty:0}
+.s.on{visibility:visible;z-index:2;animation:enter .7s cubic-bezier(.2,.9,.25,1) both}
+.s.on.bk{animation-name:enterB}
+.s.leave{visibility:visible;z-index:1;animation:leave .55s cubic-bezier(.55,0,.8,.3) both;pointer-events:none}
+.s.leave.bk{animation-name:leaveB}
+@keyframes enter{from{transform:translateX(75%) rotateY(-42deg) scale(.82);opacity:.2;filter:brightness(.6)}}
+@keyframes enterB{from{transform:translateX(-75%) rotateY(42deg) scale(.82);opacity:.2;filter:brightness(.6)}}
+@keyframes leave{to{transform:translateX(-55%) rotateY(42deg) scale(.8);opacity:0;filter:brightness(.4)}}
+@keyframes leaveB{to{transform:translateX(55%) rotateY(-42deg) scale(.8);opacity:0;filter:brightness(.4)}}
+.lab{font-weight:800;font-size:calc(var(--u)*21px);opacity:.88;line-height:1.25}
+h1{font-weight:900;font-size:calc(var(--u)*64px);line-height:.98;margin:0;letter-spacing:-.025em}
+h2{font-weight:900;font-size:calc(var(--u)*54px);line-height:1;margin:0;letter-spacing:-.02em}
+p{margin:0;font-weight:600;font-size:calc(var(--u)*25px);line-height:1.3}
+.det{font-weight:600;font-size:calc(var(--u)*24px);line-height:1.35}
+.det b{font-weight:900}
+.note{font-weight:800;font-size:calc(var(--u)*21px);line-height:1.3;padding:calc(var(--u)*11px) calc(var(--u)*16px);border-radius:calc(var(--u)*14px);background:rgba(0,0,0,.16);align-self:flex-start}
+.mid{margin-block:auto;display:flex;flex-direction:column;gap:calc(var(--u)*18px)}
+.ball{position:absolute;right:calc(var(--u)*-80px);bottom:calc(var(--u)*-80px);width:calc(var(--u)*330px);height:calc(var(--u)*330px);pointer-events:none}
+svg{display:block}
+.ball svg,.sunb svg{width:100%;height:100%}
+.w{display:inline-block}
+/* photos */
+.tilt{transform:perspective(calc(var(--u)*900px)) rotateX(calc(var(--ty)*-9deg)) rotateY(calc(var(--tx)*12deg));transform-style:preserve-3d;align-self:center;max-width:100%}
+.pol{margin:0;background:#fff;padding:calc(var(--u)*9px);border-radius:calc(var(--u)*8px);box-shadow:calc(var(--tx)*-14px) calc(14px + var(--ty)*-10px) 34px rgba(0,0,0,.38);transform:rotate(var(--r,-2deg));max-width:100%;position:relative}
+.pol>div{overflow:hidden;border-radius:calc(var(--u)*3px);position:relative}
+.pol>div::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:300% 100%;background-position:calc(50% - var(--tx)*60%) 0;mix-blend-mode:soft-light;pointer-events:none}
+.pol img{display:block;max-width:100%;max-height:var(--ph,calc(var(--h)*.52));object-fit:cover}
+.pol.box img{width:calc(var(--u)*390px);height:var(--ph);max-height:none}
+.pol .cap{position:absolute;left:calc(var(--u)*-6px);bottom:calc(var(--u)*-14px);background:#1a1613;color:#fff;font-weight:800;font-size:calc(var(--u)*16px);padding:calc(var(--u)*6px) calc(var(--u)*11px);border-radius:999px;transform:rotate(2deg)}
+.tape{position:absolute;left:50%;top:calc(var(--u)*-14px);width:calc(var(--u)*110px);height:calc(var(--u)*30px);background:rgba(246,177,26,.75);transform:translateX(-50%) rotate(-4deg);z-index:2}
+.stamp{position:absolute;right:calc(var(--u)*-14px);top:calc(var(--u)*14px);z-index:3;font-weight:900;font-size:calc(var(--u)*22px);letter-spacing:.04em;padding:calc(var(--u)*6px) calc(var(--u)*12px);border:calc(var(--u)*4px) solid currentColor;border-radius:calc(var(--u)*10px);color:#e5484d;background:rgba(255,255,255,.92);transform:rotate(12deg)}
+.row{display:flex;gap:calc(var(--u)*16px);align-items:center}
+.medal{width:calc(var(--u)*110px);height:calc(var(--u)*110px);flex:none;transform-origin:50% 0}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*22px) calc(var(--u)*14px);margin-block:auto}
+.nums>div{padding:calc(var(--u)*18px);border-radius:calc(var(--u)*22px);background:rgba(0,0,0,.16)}
+.nums b{display:block;font-weight:900;font-size:calc(var(--u)*100px);line-height:.9;letter-spacing:-.04em}
+.nums span{font-weight:800;font-size:calc(var(--u)*21px)}
+.rows{display:grid;gap:calc(var(--u)*9px)}
+.rows div{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:calc(var(--u)*23px);padding:calc(var(--u)*11px) calc(var(--u)*18px);border-radius:calc(var(--u)*16px);background:rgba(255,255,255,.14)}
+.rows i{font-style:normal;font-weight:900;white-space:nowrap}
+.big{font-weight:900;font-size:calc(var(--u)*190px);line-height:.85;letter-spacing:-.04em}
+.tap{font-weight:800;font-size:calc(var(--u)*22px);align-self:center;padding:calc(var(--u)*14px) calc(var(--u)*26px);border-radius:999px;background:#1a1613;color:#f6b11a}
+.hint{font-weight:800;font-size:calc(var(--u)*18px);opacity:.8;text-align:center}
+button.ia,.btn{font:800 calc(var(--u)*22px) A,sans-serif;border:0;cursor:pointer;min-height:44px;color:inherit}
+.btn{align-self:center;padding:calc(var(--u)*14px) calc(var(--u)*26px);border-radius:999px;background:#1a1613;color:#fff}
+.go{position:relative;align-self:flex-end;margin-top:auto;flex:none;z-index:4;font:800 calc(var(--u)*18px) A,sans-serif;padding:calc(var(--u)*10px) calc(var(--u)*16px);border-radius:999px;border:0;background:rgba(0,0,0,.28);color:inherit;cursor:pointer;min-height:40px}
+.go.abs{position:absolute;right:calc(var(--u)*24px);bottom:calc(var(--u)*22px)}
+.duo .tilt{width:100%}.duo .pol.box img{width:100%}
+/* quiz */
+.opts{display:grid;gap:calc(var(--u)*12px)}
+.opt{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:calc(var(--u)*18px) calc(var(--u)*22px);border-radius:calc(var(--u)*18px);background:rgba(255,255,255,.16);font-size:calc(var(--u)*30px)!important;font-weight:900!important;transition:transform .2s,background .3s,opacity .3s}
+.opt:active{transform:scale(.96)}
+.opt.ok{background:#2f8f4e;color:#fff}
+.opt.no{background:#e5484d;color:#fff;animation:shake .45s}
+.done .opt:not(.ok):not(.no){opacity:.45}
+.reveal{display:none;font-weight:800;font-size:calc(var(--u)*24px);line-height:1.3;padding:calc(var(--u)*16px) calc(var(--u)*18px);border-radius:calc(var(--u)*16px);background:rgba(0,0,0,.2)}
+.reveal.show{display:block;animation:in .6s cubic-bezier(.2,1.35,.4,1) both}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* flip */
+.flip{perspective:calc(var(--u)*1200px);height:calc(var(--h)*.6);margin-block:auto}
+.fi{position:relative;height:100%;transition:transform .9s cubic-bezier(.3,1.25,.5,1);transform-style:preserve-3d}
+.flipped .fi{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--u)*28px);padding:calc(var(--u)*30px);display:flex;flex-direction:column;gap:calc(var(--u)*14px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.ff.front{background:#1f4aa8;color:#fff;align-items:center;justify-content:center;text-align:center}
+.ff.back{background:#f6b11a;color:#1a1613;transform:rotateY(180deg);justify-content:center}
+.qm{font-weight:900;font-size:calc(var(--u)*220px);line-height:.8;color:#e2f25c}
+.on .front .qm{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{25%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(8deg) scale(1.05)}}
+/* stack */
+.stack{position:relative;height:calc(var(--h)*.56);margin-block:auto;flex:none}
+.stack .pol{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--r));transition:transform .5s cubic-bezier(.3,1.25,.5,1),opacity .4s}
+.stack .pol{width:calc(var(--u)*418px);max-width:none}
+.stack .pol img{width:100%;max-width:none;height:calc(var(--h)*.46);max-height:none}
+.stack .pol.fly{transform:translate(30%,-70%) rotate(28deg);opacity:0;transition:transform .42s cubic-bezier(.5,0,.8,.4),opacity .42s}
+.on .stack .pol{animation:deal .75s cubic-bezier(.25,1.2,.45,1) var(--d) backwards}
+@keyframes deal{from{opacity:0;transform:translate(-50%,-160%) rotate(-35deg) scale(.7)}}
+.scap{font-size:calc(var(--u)*36px);text-align:center;min-height:2em}
+.scap.pop{animation:in .55s cubic-bezier(.2,1.35,.4,1) both}
+.cnt{position:absolute;right:calc(var(--u)*6px);top:calc(var(--u)*-6px);z-index:9;font-weight:900;font-size:calc(var(--u)*17px);padding:calc(var(--u)*6px) calc(var(--u)*11px);border-radius:999px;background:#1a1613;color:#fff;white-space:nowrap}
+/* board */
+.board{position:relative;flex:1;margin:0 calc(var(--u)*-24px);touch-action:none}
+.bp{position:absolute;margin:0;background:#fff;padding:calc(var(--u)*6px) calc(var(--u)*6px) calc(var(--u)*20px);border-radius:calc(var(--u)*5px);box-shadow:0 8px 20px rgba(0,0,0,.35);transform:rotate(var(--r));cursor:grab;touch-action:none;transition:box-shadow .2s,scale .2s}
+.bp img{display:block;width:calc(var(--u)*150px);height:calc(var(--u)*150px);object-fit:cover;pointer-events:none}
+.bp.lift{scale:1.12;box-shadow:0 22px 40px rgba(0,0,0,.45);cursor:grabbing}
+.on .bp{animation:drop .7s cubic-bezier(.25,1.3,.45,1) var(--d) backwards}
+@keyframes drop{from{opacity:0;transform:translateY(calc(var(--u)*-500px)) rotate(calc(var(--r) * -6))}}
+/* game */
+.arena{position:relative;flex:1;margin:0 calc(var(--u)*-40px) calc(var(--u)*-48px);touch-action:none;overflow:hidden;border-top:calc(var(--u)*4px) dashed rgba(255,255,255,.35)}
+.gb{position:absolute;left:0;top:0;width:calc(var(--u)*92px);height:calc(var(--u)*92px);cursor:pointer;touch-action:none}
+.gb.hit svg{animation:hit .3s}
+@keyframes hit{40%{transform:scale(1.3)}}
+.plus{position:absolute;font-weight:900;font-size:calc(var(--u)*34px);color:#fff;pointer-events:none;animation:plus .9s ease-out forwards}
+@keyframes plus{to{transform:translateY(calc(var(--u)*-90px));opacity:0}}
+.score{font-weight:900;font-size:calc(var(--u)*80px);line-height:.9}
+/* chips + popup */
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*9px)}
+.chip{padding:calc(var(--u)*10px) calc(var(--u)*15px)!important;border-radius:999px;font-size:calc(var(--u)*20px)!important;min-height:0!important;transition:transform .15s}
+.chip:hover{transform:translateY(-3px) rotate(-2deg)}
+#pop{position:absolute;inset:0;z-index:8;background:rgba(10,8,6,.6);display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*30px);cursor:pointer}
+#pop[hidden]{display:none}
+#pop .pc{width:100%;border-radius:calc(var(--u)*26px);padding:calc(var(--u)*30px);display:flex;flex-direction:column;gap:calc(var(--u)*12px);animation:popin .5s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+@keyframes popin{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+/* hearts */
+.heart{align-self:center;display:flex;align-items:center;gap:calc(var(--u)*10px);padding:calc(var(--u)*14px) calc(var(--u)*24px)!important;border-radius:999px;background:#e5484d!important;color:#fff!important}
+.heart svg{width:calc(var(--u)*28px);height:calc(var(--u)*28px)}
+.heart:active{transform:scale(.92)}
+.fh{position:absolute;z-index:7;pointer-events:none;width:calc(var(--u)*44px);height:calc(var(--u)*44px);animation:rise 2.4s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes rise{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1;transform:translate(0,-40px) scale(1.1)}100%{transform:translate(var(--x),calc(var(--h)*-.7)) scale(.8) rotate(var(--rot));opacity:0}}
+/* bouncing ball */
+.bw{position:absolute;left:calc(var(--u)*46px);bottom:calc(var(--u)*54px);width:calc(var(--u)*70px);pointer-events:none}
+.bw .bb{width:100%;aspect-ratio:1;transform-origin:50% 100%}
+.bw .sh{width:100%;height:calc(var(--u)*12px);border-radius:50%;background:rgba(0,0,0,.4);margin-top:calc(var(--u)*-4px)}
+.on .bw .bb{animation:bb 1.1s infinite}
+.on .bw .sh{animation:sh 1.1s infinite}
+@keyframes bb{0%,100%{transform:translateY(calc(var(--u)*-220px));animation-timing-function:cubic-bezier(.45,0,1,.6)}46%{transform:translateY(0)}50%{transform:translateY(0) scale(1.3,.7)}54%{transform:translateY(0);animation-timing-function:cubic-bezier(0,.4,.55,1)}}
+@keyframes sh{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.15);opacity:.8}}
+#bars{position:absolute;top:calc(var(--u)*16px);left:calc(var(--u)*16px);right:calc(var(--u)*16px);display:flex;gap:4px;z-index:5;pointer-events:none}
+#bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+#bars i b{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+#chap{position:absolute;top:calc(var(--u)*28px);left:calc(var(--u)*18px);z-index:5;font-weight:800;font-size:calc(var(--u)*14px);opacity:.75;pointer-events:none;mix-blend-mode:difference;color:#fff}
+#conf{position:absolute;inset:0;z-index:6;pointer-events:none}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font:900 24px A,sans-serif;cursor:pointer;z-index:9}
+.nav:focus-visible,button:focus-visible{outline:3px solid #f6b11a;outline-offset:3px}
+.full~.nav{display:none}
+.night{background:#16130f;color:#f7f1e6}.blue{background:#1f4aa8;color:#fff}.clay{background:#c4502a;color:#fff}
+.cream{background:#f7f1e6;color:#1a1613}.sun{background:#f6b11a;color:#1a1613}.rose{background:#e86a8a;color:#1a1613}.green{background:#2f8f4e;color:#fff}
+.on .a{animation:in .7s cubic-bezier(.2,1.35,.4,1) both;animation-delay:var(--d,0s)}
+.on .f{animation:fade .6s ease-out both;animation-delay:var(--d,0s)}
+.on .w{animation:word .65s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
+.on .pol img{animation:kb 9s ease-out both}
+.on .stamp{animation:stamp .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+.on .medal{animation:mdrop .9s cubic-bezier(.3,1.45,.5,1) var(--d,0s) both,swing 3s ease-in-out calc(var(--d,0s) + .9s) infinite}
+.spin{animation:spin 14s linear infinite;transform-origin:50% 50%}
+.on .pulse{animation:pulse 1.6s ease-in-out infinite}
+.on .float{animation:float 4s ease-in-out infinite}
+@keyframes in{from{opacity:0;transform:translateY(36px) scale(.92)}}
+@keyframes word{from{opacity:0;transform:translateY(.7em) rotate(10deg) scale(.5)}}
+@keyframes fade{from{opacity:0}}
+@keyframes kb{from{transform:scale(1.14)}}
+@keyframes stamp{from{opacity:0;transform:rotate(12deg) scale(3)}}
+@keyframes mdrop{from{opacity:0;transform:translateY(-140%) rotate(-50deg)}}
+@keyframes swing{50%{transform:rotate(7deg)}0%,100%{transform:rotate(-5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes float{50%{transform:translateY(calc(var(--u)*-14px)) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.s.on,.s.leave,.on .a,.on .f,.on .w,.on .pol img,.on .stamp,.on .medal,.spin,.on .pulse,.on .float,.on .bw .bb,.on .bw .sh,.on .stack .pol,.on .bp,.on .front .qm{animation:none!important}.s.leave{visibility:hidden}.fi{transition:none}}
+</style>
+</head>
+<body>
+<div id="frame" role="region" aria-label="Tenis Club Sun Wrapped 2026, apasă pentru cardul următor">
+<div id="bars"></div><div id="chap"></div>
+<div id="stage"><section class="s sun on"><h1>Tenis Club Sun Wrapped 2026</h1></section></div>
+<div id="pop" hidden><div class="pc"></div></div>
+<canvas id="conf"></canvas>
+</div>
+<button class="nav" id="prev" type="button" aria-label="Înapoi" style="left:max(16px,calc(50% - var(--w)/2 - 76px))">‹</button>
+<button class="nav" id="next" type="button" aria-label="Înainte" style="right:max(16px,calc(50% - var(--w)/2 - 76px))">›</button>
+<script>
+{
+const LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+// [copil, categorie, turneu, oraș, lună (null = necunoscută), loc (0 = participare, null = rezultat necunoscut), detaliu]
+const R=[
+['Teodora Cotoi','verde','Cupa Iuliu Hațieganu','Cluj-Napoca',1,1,'primul ei concurs la categoria Verde'],
+['Fabian Napău','verde','Cupa Fox','Cisnădie',2,2,'prima lui competiție oficială de Tenis 10'],
+['Fabian Napău','portocaliu','Cupa Hoia','Cluj-Napoca',2,2,'a făcut pasul la categoria lui de vârstă'],
+['Chrissa Moldovan','','Cupa Hoia – Trofeul Sport Play System','Cluj-Napoca',3,1,'la dublu, cu Anisia Lazăr (CSM Deva)'],
+['Teodora Cotoi','verde','Cupa INTARO Sport','Târgu Mureș',3,1],
+['Vicențiu Stoica','verde','Cupa INTARO Sport','Târgu Mureș',3,2],
+['Teodora Cotoi','verde','Cupa NOVA DENTAL','',4,1],
+['Alexia Precup','portocaliu','Cupa NOVA DENTAL','',4,2,'primul ei turneu oficial'],
+['Fabian Napău','portocaliu','Cupa NOVA DENTAL','',4,1],
+['Mihai Podaru','portocaliu','Cupa NOVA DENTAL','',4,3,'prima dată la categoria Portocaliu'],
+['Eva Botar','roșu','Cupa Panalim','Sibiu',5,0],
+['Eva Furdui','roșu','Cupa Panalim','Sibiu',5,0],
+['Georgia Moc','roșu','Cupa Panalim','Sibiu',5,1],
+['Elena Ghenescu','portocaliu','Cupa Panalim','Sibiu',5,0],
+['Irenne Poptean','portocaliu','Cupa Panalim','Sibiu',5,0],
+['Sabin Suarășan','galben','Cupa Panalim','Sibiu',5,2],
+['Teodora Cotoi','verde','Cupa Intaro Sport','Târgu Mureș',5,1],
+['Sabin Suarășan','galben','Cupa Intaro Sport','Târgu Mureș',5,4],
+['Georgia Moc','roșu','Cupa Fox','Sibiu',7,3],
+['Gabriel Podaru','portocaliu','Cupa Fox','Sibiu',7,3],
+['Teodora Cotoi','verde','Cupa Hoia','Cluj-Napoca',8,1],
+['Eduard Casian Maier','portocaliu','Cupa Hoia','Cluj-Napoca',8,3],
+['David Bărbânță','16 ani','Cupa Oprean','Sebeș',8,1],
+['Laurențiu Vîlcu','10 ani','Cupa Oprean','Sebeș',8,1],
+['Laura Vîlcu','10 ani','Cupa Oprean','Sebeș',8,1],
+['Teodora Cotoi','10 ani','Cupa Oprean','Sebeș',8,3],
+['Vicențiu Stoica','verde','Turneul Platinum','Baia Mare',8,3],
+['Rareș Marian','U14','Cupa Rotary','Alba Iulia',8,1],
+['Laura Vîlcu','U12','Cupa Rotary','Alba Iulia',8,1],
+['Laurențiu Vîlcu','U10','Cupa Rotary','Alba Iulia',8,2],
+['Andrei Barna','U12','Cupa Rotary','Alba Iulia',8,3],
+['Teodora Cotoi','U10','Cupa Rotary','Alba Iulia',8,3],
+['Alexia Precup','U10','Cupa Rotary','Alba Iulia',8,4],
+['Eduard Casian Maier','portocaliu','Cupa Pamira','Sibiu',9,4],
+['Vicențiu Stoica','','Cupa Filip','Arad',9,2],
+['Anamaria Horsa','','Cupa Sebeșului','Sebeș',9,1],
+['Cristian Precup','','Cupa Sebeșului','Sebeș',9,3],
+['Fabian Napău','portocaliu','Cupa Platinum Oltenia','Râmnicu Vâlcea',10,1,'tablou cu 10 copii'],
+['Miruna Morar','portocaliu','Cupa Panalim','',11,3],
+['Eduard Casian Maier','portocaliu','Cupa Panalim','',11,1],
+['Mihai Podaru','portocaliu','Cupa Panalim','',11,2],
+['Rafael Teodorescu','portocaliu','Cupa Panalim','',11,4],
+['Eva Furdui','roșu','Cupa Tenis Sun','Alba Iulia',12,2],
+['Miruna Morar','portocaliu','Cupa Tenis Sun','Alba Iulia',12,1],
+['Irenne Poptean','portocaliu','Cupa Tenis Sun','Alba Iulia',12,2],
+['Eduard Casian Maier','portocaliu','Cupa Tenis Sun','Alba Iulia',12,1],
+['Rafael Teodorescu','portocaliu','Cupa Tenis Sun','Alba Iulia',12,2],
+['Gabriel Podaru','portocaliu','Cupa Tenis Sun','Alba Iulia',12,3],
+['Fabian Napău','verde','Cupa Tenis Sun','Alba Iulia',12,1],
+['Mihai Podaru','verde','Cupa Tenis Sun','Alba Iulia',12,3],
+['Laurențiu Vîlcu','10 ani','Trofeul MARC – Cupa Diatech','Cluj-Napoca',12,1,'finala 4-2, 4-2 · turneu FRT'],
+['Rareș Marian','14 ani','Trofeul MARC – Cupa Diatech','Cluj-Napoca',12,1,'finala 6-0, 6-1 · turneu FRT'],
+['David Bărbânță','16 ani','Cupa Rotary','Alba Iulia',8,null],
+['David Bărbânță','16 ani','Cupa Sebeșului','Sebeș',9,null],
+['David Bărbânță','16 ani','BT Cup','Cluj-Napoca',9,null],
+['David Bărbânță','16 ani','Cupa Albani','Alba Iulia',10,null],
+['David Bărbânță','16 ani','Cupa de Toamnă SCM Zalău','Zalău',10,null],
+['David Bărbânță','16 ani','Cupa Hoia – Trofeul Izopick','Cluj-Napoca',11,null],
+['Rareș Marian','14 ani','Cupa Ograda cu Struți','Sebeș',5,null],
+['Rareș Marian','14 ani','Cupa Oprean','Sebeș',8,null],
+['Rareș Marian','14 ani','BT Cup','Cluj-Napoca',9,null],
+['Rareș Marian','14 ani','Cupa Sebeșului','Sebeș',9,null],
+['Rareș Marian','14 ani','Cupa Măgura','Sibiu',10,null],
+['Rareș Marian','14 ani','Cupa Hoia – Trofeul Tirana','Cluj-Napoca',10,null],
+['Rareș Marian','14 ani','Cupa Hoia – Trofeul Izopick','Cluj-Napoca',11,null],
+['Anamaria Horsa','16 ani','Trofeul Intaro','Târgu Mureș',2,0],
+['Brândușa Dumitru','16 ani','Trofeul TCB','București',1,3],
+['Brândușa Dumitru','16 ani','Trofeul Intaro','Târgu Mureș',2,3],
+['Brândușa Dumitru','16 ani','Trofeul BTM','Bistrița',3,3],
+['Brândușa Dumitru','16 ani','Masters National U16','București',11,5]
+];
+R.push(
+['Rafael Teodorescu','10 ani','Cupa Ambasador','Alba Iulia',11,1],
+['Vicențiu Stoica','10 ani','Cupa Safir','Oradea',9,1],
+['Vicențiu Stoica','verde','Cupa Next Gen','',5,2],
+['Gabriel Podaru','portocaliu','Cupa Hoia','Cluj-Napoca',11,2],
+['Briana Moldovan','seniori','Cupa Ing. Sandu Toma','Timișoara',null,2],
+['Alexandra Moldovan','seniori','Cupa Ing. Sandu Toma','Timișoara',null,3]);
+const COL={roșu:['#e5484d','#fff','#ff7a7e'],portocaliu:['#f28c28','#1a1613','#ffb35c'],verde:['#2f8f4e','#fff','#6fd08c'],galben:['#f5d90a','#1a1613','#fff07a']};
+const col=c=>COL[c]||['#1f4aa8','#fff','#d6ea3a'];
+const kids=[...new Set(R.map(r=>r[0]))];
+const of=k=>R.filter(r=>r[0]===k);
+const where=r=>[r[2],r[3],r[4]?LUNI[r[4]-1]:''].filter(Boolean).join(' · ');
+const place=p=>p?`Locul ${p}`:p===0?'Pe teren':'Turneu FRT';
+const tours=new Set(R.map(r=>r[2].split(' – ')[0].toLowerCase()+r[4])).size;
+const cities=new Set(R.map(r=>r[3]).filter(Boolean)).size;
+const titles=R.filter(r=>r[5]===1).length,pods=R.filter(r=>r[5]>=1&&r[5]<=3).length;
+const IMG=n=>`img/${n}.webp`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+let BID=0;
+const ball=(c,w='100%')=>{const i='tb'+(BID++),y=true;
+const g=y?['#f4ff9c','#dcf13c','#bcd320','#8fa311']:['rgba(255,255,255,.55)',c,c,'rgba(0,0,0,.35)'];
+return `<svg viewBox="0 0 200 200" width="${w}" height="${w}"><defs><radialGradient id="${i}g" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="${g[0]}"/><stop offset=".35" stop-color="${g[1]}"/><stop offset=".78" stop-color="${g[2]}"/><stop offset="1" stop-color="${g[3]}"/></radialGradient>${y?'':`<radialGradient id="${i}o" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>`}<filter id="${i}f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="4"/></filter><filter id="${i}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 .85 0 0 0 1.1 -.45"/></filter><clipPath id="${i}c"><circle cx="100" cy="100" r="93"/></clipPath></defs><g filter="url(#${i}f)"><circle cx="100" cy="100" r="93" fill="url(#${i}g)"/>${y?'':`<circle cx="100" cy="100" r="93" fill="url(#${i}o)"/>`}<g clip-path="url(#${i}c)"><rect width="200" height="200" filter="url(#${i}n)" opacity=".45"/><g transform="rotate(-38 100 100)"><path d="M30 6C88 46 88 154 30 194M170 6C112 46 112 154 170 194" fill="none" stroke="#5f6b0c" stroke-opacity=".35" stroke-width="16" stroke-linecap="round"/><path d="M30 6C88 46 88 154 30 194M170 6C112 46 112 154 170 194" fill="none" stroke="#f7f7ee" stroke-width="9" stroke-linecap="round"/><path d="M30 6C88 46 88 154 30 194M170 6C112 46 112 154 170 194" fill="none" stroke="#c9c9bd" stroke-width="1.6" stroke-dasharray="2 3"/></g><circle cx="100" cy="100" r="93" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10"/></g></g></svg>`};
+const sunb=()=>`<svg viewBox="0 0 300 300"><g class="spin" style="transform-origin:150px 150px">${Array.from({length:12},(_,i)=>`<rect x="143" y="6" width="14" height="44" rx="7" fill="#f6b11a" transform="rotate(${i*30} 150 150)"/>`).join('')}</g><g transform="translate(62 62) scale(.88)">${ball('#d6ea3a',200)}</g></svg>`;
+const HEART=`<svg viewBox="0 0 32 30"><path d="M16 29S1 19.5 1 9.5A7.8 7.8 0 0 1 16 5.6 7.8 7.8 0 0 1 31 9.5C31 19.5 16 29 16 29z" fill="currentColor"/></svg>`;
+const MED={1:['#f2c230','#c99612'],2:['#d4d8de','#9aa1ab'],3:['#e09a5a','#a8652c']};
+const medal=(p,d='.3s')=>MED[p]?`<svg class="medal" style="--d:${d}" viewBox="0 0 150 150"><path d="M50 0h22l14 50H64zM100 0H78L64 50h22z" fill="#1f4aa8"/><circle cx="75" cy="92" r="54" fill="${MED[p][1]}"/><circle cx="75" cy="92" r="44" fill="${MED[p][0]}"/><text x="75" y="111" text-anchor="middle" font-family="A" font-weight="900" font-size="54" fill="#1a1613">${p}</text></svg>`:'';
+const words=(t,d0=.1,st=.07)=>t.split(' ').map((w,i)=>`<span class="w" style="--d:${(d0+i*st).toFixed(2)}s">${w}</span>`).join(' ');
+const pol=(img,o={})=>`<div class="a" style="--d:${o.d||'.1s'};align-self:center;max-width:100%"><div class="tilt"><figure class="pol${o.box?' box':''}" style="--r:${o.r||'-2deg'};${o.ph?`--ph:${o.ph};`:''}">${o.tape?'<i class="tape"></i>':''}<div><img data-src="${IMG(img)}" alt="${o.alt||''}" style="object-position:${o.pos||'center'}"></div>${o.cap?`<span class="cap">${o.cap}</span>`:''}${o.stamp?`<b class="stamp" style="--d:${o.sd||'.9s'}">${o.stamp}</b>`:''}</figure></div></div>`;
+const bouncer=c=>`<div class="bw"><div class="bb">${ball(c)}</div><div class="sh"></div></div>`;
+const GO='<button class="go ia" type="button">Mai departe ›</button>';
+
+const S=[];const CH=['Start','Cifre','Momente','Școala altfel','Debut','Un pas mai sus','Locul 1','Podium','Recorduri','Echipa','Final'];
+let ch=0;const add=(cls,html,o={})=>S.push({cls,html,ch,style:o.style||'',conf:o.conf,kind:o.kind});
+const section=(t,sub,conf)=>add('night',`<div class="mid"><div class="lab f">Tenis Club Sun · 2026</div><h1>${words(t,.15,.1)}</h1><p class="a" style="--d:.55s">${sub}</p></div><div class="ball a" style="--d:.2s;width:calc(var(--u)*280px);height:calc(var(--u)*280px);right:calc(var(--u)*-60px);bottom:calc(var(--u)*-60px)">${sunb()}</div>${bouncer('#d6ea3a')}`,{conf});
+const kid=(lab,r,o={})=>{const [bg,fg,bc]=col(r[1]);
+ if(o.img) add('',`<div class="lab f">${lab}</div><div class="mid" style="gap:calc(var(--u)*14px)">${pol(o.img,{pos:o.pos,cap:o.cap,ph:'calc(var(--h)*.46)',box:1,r:o.r||(rnd()>.5?'2deg':'-2deg'),alt:r[0],stamp:o.stamp,tape:1})}<div class="row" style="margin-top:calc(var(--u)*12px)">${medal(r[5],'.4s')}<h2 style="font-size:calc(var(--u)*44px)">${words(r[0],.45,.08)}</h2></div><div class="det a" style="--d:.7s"><b>${place(r[5])}</b> · ${where(r)}</div>${o.extra?`<div class="note a" style="--d:.9s">${o.extra}</div>`:''}</div>`,{style:`background:${bg};color:${fg}`});
+ else add('',`<div class="lab f">${lab}</div>${medal(r[5])}<h2>${words(r[0],.35,.09)}</h2><div class="det a" style="--d:.6s"><b>${place(r[5])}</b><br>${where(r)}</div>${o.extra?`<div class="note a" style="--d:.8s">${o.extra}</div>`:''}${o.stamp?`<b class="stamp" style="--d:1s;position:relative;right:auto;top:auto;align-self:flex-start;margin-top:calc(var(--u)*8px)">${o.stamp}</b>`:''}<div class="ball a" style="--d:.1s"><div class="spin" style="width:100%;height:100%">${ball(bc)}</div></div>`,{style:`background:${bg};color:${fg}`});
+};
+const moment=(img,cap,cls,o={})=>add(cls,`<div class="lab f">${o.lab||'Momentele anului'}</div><div class="mid">${pol(img,{pos:o.pos,r:o.r,ph:'calc(var(--h)*.56)',alt:cap,tape:1})}<h2 style="font-size:calc(var(--u)*38px);text-align:center">${words(cap,.5,.05)}</h2></div>`);
+const stack=(lab,items,cls)=>add(cls,`<div class="lab f">${lab}</div><div class="stack ia tilt" title="Atinge ca să vezi poza următoare">${[...items].reverse().map((x,i,a)=>`<figure class="pol" data-cap="${x[1]}" style="--r:${(i===a.length-1?-1.5:(rnd()*14-7)).toFixed(1)}deg;--d:${(.1+i*.15).toFixed(2)}s"><div><img data-src="${IMG(x[0])}" alt="${x[1]}" style="object-position:${x[2]||'center'}"></div></figure>`).join('')}<span class="cnt">1 / ${items.length}</span></div><h2 class="scap" data-n="0">${items[0][1]}</h2><div class="hint f" style="--d:1s">Atinge poza pentru următoarea</div>${GO}`,{kind:'stack'});
+const quiz=(cls,lab,q,opts,ok,yes,no)=>add(cls,`<div class="lab f">${lab}</div><div class="mid quiz" data-ok="${ok}"><h2 style="font-size:calc(var(--u)*46px)">${words(q,.15,.05)}</h2><div class="opts">${opts.map((o,i)=>`<button class="opt ia a" type="button" data-i="${i}" style="--d:${(.6+i*.12).toFixed(2)}s"><span>${o}</span></button>`).join('')}</div><div class="reveal" data-yes="${yes}" data-no="${no}"></div></div>${GO}`);
+
+// 0 start
+add('sun',`<div class="lab f">Tenis Club Sun · Alba Iulia</div><h1 style="font-size:calc(var(--u)*80px)">${words('Wrapped 2026',.15,.15)}</h1><p class="a" style="--d:.5s">Un an de antrenamente, turnee și medalii. Hai să-l vedem împreună.</p><div class="a" style="--d:.3s;margin:auto;width:calc(var(--u)*300px);height:calc(var(--u)*300px)"><div class="float sunb" style="width:100%;height:100%">${sunb()}</div></div><div class="tap a pulse" style="--d:.8s">Atinge ca să începi</div>`);
+// 1 cifre
+ch=1;
+add('clay',`<div class="lab f">Anul în cifre</div><div class="nums">${[[kids.length,'sportivi pe teren'],[cities,'orașe'],[titles,'locuri 1'],[pods,'podiumuri']].map(([n,l],i)=>`<div class="a" style="--d:${.15+i*.18}s"><b data-n="${n}" data-d="${.15+i*.18}">${n}</b><span>${l}</span></div>`).join('')}</div><p class="a" style="--d:1.1s">De la Zalău la București, cu multe drumuri făcute împreună.</p><p class="a" style="--d:1.3s;font-size:calc(var(--u)*18px);font-weight:800;opacity:.85">Am numărat ce am găsit în postări și pe FRT. Sigur au fost și mai multe.</p>`);
+// 2 momente
+ch=2;section('Momentele anului','Partea care nu încape pe nicio diplomă.');
+moment('gasca','Toată gașca, pe teren.','blue',{r:'-1.5deg'});
+stack('Prietenii de teren',[['copacul','Pauză între meciuri, în copac.','50% 40%'],['imbratisare','Prietenii legate pe teren.','50% 40%'],['inimioara','Cu drag, de la cei mari.','50% 30%']],'rose');
+moment('bate-palma','Bate palma, Miruna! Medalia e a ta.','sun',{pos:'40% 40%'});
+stack('La antrenament',[['antrenament','Joacă și exerciții cu cei mici.','50% 75%'],['dimineata','Dimineți la club.'],['grupa-balon','Iarna, la antrenament sub balon.'],['balon-serva','Serviciul, exersat sub balon.','50% 50%'],['alerga','Încălzire pe teren.','50% 40%']],'green');
+moment('selfie-mici','Cea mai mică grupă, gata de antrenament.','sun',{pos:'50% 45%',r:'2deg'});
+moment('racheta','Casian, cu racheta lui.','blue',{pos:'50% 35%',r:'-2.5deg'});
+add('night',`<div class="lab f">Pauză de antrenament</div><h2>${words('Lovește mingile!',.1,.1)}</h2><p class="a gmsg" style="--d:.4s">Atinge mingile cât sar. Câte poți?</p><div class="score a" style="--d:.5s">0</div><div class="arena ia"></div>${GO.replace('go ia','go abs ia')}`,{kind:'game'});
+// 3 scoala altfel
+ch=3;section('Tenis la școală','Am dus tenisul la școală, iar elevii au venit pe teren.');
+moment('moment3','O clasă întreagă, cu rachete pentru fiecare.','sun',{lab:'Școala altfel'});
+moment('moment2','Primele explicații, înainte de joc.','blue',{lab:'Școala altfel',pos:'50% 60%',r:'2deg'});
+stack('Școala altfel, pe zgură',[['moment1','Elevii, în vizită pe teren.'],['moment4','Toată clasa, la fileu.'],['moment5','Rachetele sus!']],'clay');
+// 4 debut
+ch=4;section('Primul turneu','Emoțiile primului turneu.');
+kid('Primul turneu oficial',of('Fabian Napău')[0],{img:'fabian-cisnadie',pos:'50% 35%',extra:'Primul turneu și direct pe podium.',stamp:'DEBUT'});
+kid('Primul turneu oficial',of('Alexia Precup')[0],{extra:'Primul turneu oficial și o medalie de argint.',stamp:'DEBUT'});
+// 5 categorie noua
+ch=5;section('Un pas mai sus','Categorie nouă, același curaj.');
+kid('Categorie nouă',of('Teodora Cotoi')[0],{img:'teo-cupa',pos:'50% 40%',extra:'Primul concurs la Verde și l-a câștigat.',stamp:'NOU!'});
+kid('Categorie nouă',of('Fabian Napău')[1],{extra:'A trecut la categoria lui de vârstă și a luat argint.',stamp:'NOU!'});
+kid('Categorie nouă',of('Mihai Podaru')[0],{img:'mihai',pos:'50% 30%',extra:'Prima dată la Portocaliu, direct pe podium.',stamp:'NOU!'});
+moment('podaru-fabian','Gemenii Podaru și Fabian Napău.','clay',{pos:'50% 35%'});
+// 6 locul 1
+ch=6;const champs=kids.filter(k=>of(k).some(r=>r[5]===1)).map(k=>of(k).find(r=>r[5]===1)).sort((a,b)=>a[4]-b[4]);
+section('Locul 1!',`${champs.length} sportivi au câștigat cel puțin un turneu anul acesta.`,true);
+const PH={'Fabian Napău':['fabian-nova','50% 35%','Cupa Nova Dental'],'Chrissa Moldovan':['chrissa-dublu','50% 40%','Chrissa și Anisia'],'Georgia Moc':['georgia-panalim','45% 30%'],'David Bărbânță':['david-podium','50% 45%'],'Eduard Casian Maier':['casian-loc1','50% 35%'],'Anamaria Horsa':['horsa-sebes','35% 45%'],'Rafael Teodorescu':['rafael','50% 40%'],'Miruna Morar':['miruna-loc1','50% 50%','Cupa Tenis Sun'],'Teodora Cotoi':['teo-podium','50% 30%','Cupa Nova Dental, pe treapta 1'],'Vicențiu Stoica':['vicentiu-cupa','50% 35%','Cupa Safir, Oradea']};
+let vilcu=false;
+champs.forEach(r=>{
+ if(/Vîlcu/.test(r[0])){if(vilcu)return;vilcu=true;
+  add('blue',`<div class="lab f">Primul loc 1 al anului</div><div class="mid" style="gap:calc(var(--u)*14px)">${pol('vilcu-oprean',{pos:'50% 35%',ph:'calc(var(--h)*.46)',box:1,r:'2deg',alt:'Laura și Laurențiu Vîlcu',stamp:'X2',tape:1})}<div class="row" style="margin-top:calc(var(--u)*12px)">${medal(1,'.4s')}<h2 style="font-size:calc(var(--u)*40px)">${words('Laura și Laurențiu Vîlcu',.45,.08)}</h2></div><div class="det a" style="--d:.7s"><b>Locul 1 amândoi</b> · Cupa Oprean · Sebeș · august</div><div class="note a" style="--d:.9s">Doi frați, două cupe, aceeași zi.</div></div>`);return}
+ const ph=PH[r[0]];kid('Primul loc 1 al anului',r,{img:ph?.[0],pos:ph?.[1],cap:ph?.[2],stamp:'LOCUL 1',extra:r[6]&&!/primul ei concurs/.test(r[6])?r[6][0].toUpperCase()+r[6].slice(1):''});
+});
+moment('vilcu-rotary','Cupa Rotary: Laura locul 1, Laurențiu locul 2.','sun',{pos:'50% 30%'});
+moment('horsa-locul1','Încă o cupă pentru Anamaria.','clay',{pos:'50% 35%',r:'2deg'});
+stack('Ziua premierilor',[['premiere','Cupe și diplome la festivitatea de premiere.'],['baieti-diplome','Cupa Ambasador: diplome pentru toți băieții.','50% 55%'],['diplome-antrenor','Cupa Alba Junior, la premiere.','50% 50%'],['doi-baieti','Locul 1 și locul 2 la Cupa Alba Junior.','50% 40%'],['turneu-mare','Toți premiații de la Cupa Alba Junior.'],['rotary-camp','Premiere la Cupa Rotary.','50% 40%'],['tenis-sun-grup','Premiații de la Cupa Tenis Sun, în decembrie.']],'blue');
+// 7 podium
+ch=7;const shown=new Set(['Brândușa Dumitru','Fabian Napău','Alexia Precup','Teodora Cotoi','Mihai Podaru','Briana Moldovan','Alexandra Moldovan',...champs.map(r=>r[0])]);
+const podium=kids.filter(k=>!shown.has(k)&&of(k).some(r=>r[5]>=1&&r[5]<=3)).map(k=>[...of(k)].filter(r=>r[5]).sort((a,b)=>a[5]-b[5]||b[4]-a[4])[0]);
+section('Pe podium','Medalii de argint și bronz, la fel de prețioase.');
+const PP={'Irenne Poptean':['irenne-panalim','50% 30%','Cupa Panalim, mai'],'Cristian Precup':['cristian-sebes','50% 48%'],'Sabin Suarășan':['sabin','50% 30%'],'Gabriel Podaru':['gabriel','50% 35%','Finalist la Cupa Hoia'],'Eva Furdui':['diploma','50% 35%']};
+podium.forEach(r=>{const ph=PP[r[0]];kid('Cel mai bun rezultat al anului',r,{img:ph?.[0],pos:ph?.[1],cap:ph?.[2],stamp:'PODIUM'})});
+add('cream',`<div class="lab f">Meci între surori</div><div class="mid" style="gap:calc(var(--u)*14px)">${pol('alexandra-briana',{pos:'50% 50%',ph:'calc(var(--h)*.3)',box:1,r:'-2deg',alt:'Briana și Alexandra Moldovan',tape:1})}<h2 style="font-size:calc(var(--u)*42px);margin-top:calc(var(--u)*8px)">${words('Briana și Alexandra Moldovan',.4,.07)}</h2><div class="det a" style="--d:.6s">Cupa Ing. Sandu Toma · Timișoara · seniori</div><div class="rows">${[['Briana','Locul 2'],['Alexandra','Locul 3']].map((x,i)=>`<div class="a" style="--d:${.8+i*.2}s;background:rgba(0,0,0,.07)"><span>${x[0]}</span><i>${x[1]}</i></div>`).join('')}</div><div class="note a" style="--d:1.2s;background:rgba(0,0,0,.07)">Un meci între surori la Timișoara: Briana a terminat pe locul 2, Alexandra pe locul 3.</div></div>`);
+stack('Medalii, medalii',[['medalii-baieti','Băieții, cu medaliile lor.'],['medalii-fete','Fetele, cu medaliile lor.'],['medalia','Georgia primește medalia de bronz.','50% 40%'],['doi-copii','Locul 3 și o cupă la Cupa Alba Junior.','50% 40%']],'rose');
+stack('Încă un drum, încă o medalie',[['fabian-oltenia','Fabian, locul 1 la Cupa Platinum Oltenia.','50% 35%'],['vicentiu-filip','Vicențiu, locul 2 la Cupa Filip, Arad.','50% 35%'],['vicentiu-nextgen','Vicențiu, locul 2 la Cupa Next Gen.','50% 30%'],['casian-pamira','Casian, la Cupa Pamira.','50% 45%'],['miruna','Miruna, bronz la Cupa Panalim, cu familia.','50% 45%'],['teo-intaro','Teodora, locul 1 la Cupa Intaro.','50% 60%']],'green');
+const rest=kids.filter(k=>!shown.has(k)&&!podium.some(r=>r[0]===k));
+add('sun',`<div class="mid"><div class="lab f">Cupa Panalim · Sibiu · mai</div><h2>${words('Cu curaj pe teren',.15,.08)}</h2><div class="rows">${rest.map((k,i)=>`<div class="a" style="--d:${.5+i*.18}s">${k}</div>`).join('')}</div><p class="a" style="--d:1s">Prima medalie vine curând. Până atunci, au strâns meciuri și experiență.</p></div>`);
+// 8 recorduri
+ch=8;section('Recordurile anului','Cine a strălucit cel mai tare anul acesta.',true);
+const most=kids.map(k=>[k,of(k).filter(r=>r[5]===1).length,of(k).length]).sort((a,b)=>b[1]-a[1])[0];
+add('night',`<div class="lab f">Recordul nr. 1</div><div class="flip ia" role="button" tabindex="0" aria-label="Întoarce cartea"><div class="fi"><div class="ff front"><div class="lab">Cine a strâns cele mai multe locuri 1?</div><div class="qm">?</div><div class="tap" style="background:#e2f25c;color:#1a1613">Atinge cartea</div></div><div class="ff back"><div class="lab">Cele mai multe locuri 1</div><div class="row"><img data-src="${IMG('teo-loc1')}" alt="Teodora Cotoi" style="width:calc(var(--u)*150px);height:calc(var(--u)*190px);object-fit:cover;object-position:50% 40%;border-radius:calc(var(--u)*14px);border:calc(var(--u)*6px) solid #fff;transform:rotate(-4deg)"><div class="big" style="color:#c4502a;font-size:calc(var(--u)*170px)">${most[1]}</div></div><h2>${most[0]}</h2><p>${most[1]} locuri 1 anul acesta, din ce am găsit noi.</p></div></div></div>${GO}`,{kind:'flip'});
+const always=kids.map(k=>[k,of(k).filter(r=>r[5]>=1&&r[5]<=3).length]).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ro'));
+add('blue',`<div class="lab f">Recordul nr. 2</div><h2>${words('Colecția de medalii',.15,.08)}</h2><div class="rows">${always.map((x,i)=>`<div class="a" style="--d:${.4+i*.1}s"><span>${x[0]}</span><i>${x[1]} medalii</i></div>`).join('')}</div><p class="a" style="--d:${.6+always.length*.1}s">Doar medaliile pe care le știm. Sigur sunt mai multe.</p>`);
+const fin=of('Eduard Casian Maier').filter(r=>r[4]>=11);
+add('clay',`<div class="lab f">Final de an în forță</div><div class="mid" style="gap:calc(var(--u)*14px)">${pol('casian-panalim',{pos:'50% 40%',ph:'calc(var(--h)*.42)',box:1,r:'2deg',alt:'Eduard Casian Maier',stamp:'X2',tape:1})}<h2 style="font-size:calc(var(--u)*44px);margin-top:calc(var(--u)*8px)">${words('Eduard Casian Maier',.4,.08)}</h2><p class="a" style="--d:.7s">Locul 1 la ${fin.map(r=>r[2]+' în '+LUNI[r[4]-1]).join(', apoi locul 1 la ')}. Un final de an foarte frumos.</p></div>`);
+add('blue',`<div class="lab f">Trofeul MARC – Cupa Diatech · Cluj-Napoca · decembrie</div><h2 style="font-size:calc(var(--u)*44px)">${words('Dublă de aur la un turneu FRT',.1,.06)}</h2><div class="row duo" style="justify-content:center;gap:calc(var(--u)*10px)">${pol('laurentiu-diatech',{pos:'50% 40%',ph:'calc(var(--h)*.28)',box:1,r:'-3deg',cap:'Laurențiu',alt:'Laurențiu Vîlcu',d:'.15s'}).replace('class="a"','class="a" style="--d:.15s;width:48%"')}${pol('rares-diatech',{pos:'50% 35%',ph:'calc(var(--h)*.28)',box:1,r:'3deg',cap:'Rareș',alt:'Rareș Marian',d:'.3s'}).replace('class="a"','class="a" style="--d:.3s;width:48%"')}</div>${[['Laurențiu Vîlcu','10 ani','Finala: 4-2, 4-2. La doar 8 ani, locul 14 național FRT.'],['Rareș Marian','14 ani','Finala: 6-0, 6-1. A trecut de 3 din 4 capi de serie, fără set pierdut.']].map((x,i)=>`<div class="a" style="--d:${.6+i*.3}s"><b style="font-weight:900;font-size:calc(var(--u)*30px)">${x[0]}</b> <span class="det" style="font-size:calc(var(--u)*20px)">· Locul 1 · ${x[1]}<br>${x[2]}</span></div>`).join('')}`,{conf:true});
+add('night',`<div class="lab f">Circuitul Național FRT · 16 ani</div><h2>${words('Brândușa Dumitru',.15,.1)}</h2><p class="a" style="--d:.45s">Printre cele mai bune 8 jucătoare U16 din țară.</p><div class="rows">${[['Cap de serie nr. 1','3 turnee'],['Semifinale','3 din 3'],['Masters National','Locul 5']].map((x,i)=>`<div class="a" style="--d:${.8+i*.25}s"><span>${x[0]}</span><i>${x[1]}</i></div>`).join('')}</div><div style="margin-top:auto;display:flex;justify-content:center">${pol('brandusa',{pos:'50% 35%',ph:'calc(var(--h)*.3)',r:'-2deg',alt:'Brândușa Dumitru',tape:1,d:'.3s'})}</div>`);
+// 9 echipa
+ch=9;add('night',`<div class="lab f">Echipa 2026</div><h2>${words('Toți campionii noștri',.1,.08)}</h2><div class="hint f" style="--d:.5s;text-align:left">Atinge un nume ca să vezi sezonul lui.</div><div class="chips">${[...kids].sort((a,b)=>a.localeCompare(b,'ro')).map((k,i)=>{const c=col(of(k)[0][1]);return `<button type="button" class="chip ia a" data-k="${k}" style="--d:${(.4+i*.04).toFixed(2)}s;background:${c[0]};color:${c[1]}">${k}</button>`}).join('')}</div>${GO}`);
+const BOARD=['selfie-mici','gasca','copacul','inimioara','imbratisare','bate-palma','dimineata','racheta','grupa-balon','antrenament','podaru-fabian','vilcu-rotary','horsa-cupa','premiere','medalii-fete','medalii-baieti','moment3','miruna','rafael','sabin','gabriel','teo-loc1','vicentiu-cupa','turneu-mare','teo-diploma','laurentiu-diatech','alerga','tenis-sun-grup'];
+add('cream',`<div class="lab f">Anul în poze</div><h2 style="font-size:calc(var(--u)*44px)">${words('Panoul nostru',.1,.1)}</h2><div class="hint f" style="--d:.4s;text-align:left">Trage pozele cu degetul. Fă ordine sau dezordine, cum îți place.</div><div class="board ia">${BOARD.map((n,i)=>{const c=i%4,r=Math.floor(i/4);return `<figure class="bp" style="left:${(c*23+rnd()*5).toFixed(1)}%;top:${(r*11.2+rnd()*2.5).toFixed(1)}%;--r:${(rnd()*20-10).toFixed(1)}deg;--d:${(.3+i*.06).toFixed(2)}s;z-index:${i+1}"><img data-src="${IMG(n)}" alt=""></figure>`}).join('')}</div>${GO}`);
+// 10 final
+ch=10;add('sun',`<div class="mid"><h1>${words('Mulțumim, părinți!',.1,.1)}</h1><p class="a" style="--d:.5s">Pentru drumurile la turnee, pentru încurajările de pe margine și pentru îmbrățișările de după meci, oricare ar fi fost scorul.</p><p class="a" style="--d:.8s;font-size:calc(var(--u)*21px);font-weight:800">Și antrenorilor, pentru răbdare și pentru tot ce i-au învățat.</p></div><button type="button" class="heart ia a" style="--d:1s">${HEART}<span>Trimite o inimioară</span></button><div class="hint hc" style="min-height:1.3em"></div>`);
+add('blue',`<div class="mid"><h1 style="font-size:calc(var(--u)*72px)">${words('Ne vedem în 2027!',.1,.12)}</h1><p class="a" style="--d:.6s">Același club, mingi noi, aceleași emoții.</p><p class="a" style="--d:.8s;font-weight:800">Tenis Club Sun · Alba Iulia</p></div><div class="a" style="--d:.4s;align-self:center;width:calc(var(--u)*220px);height:calc(var(--u)*220px)"><div class="float sunb" style="width:100%;height:100%">${sunb()}</div></div><button class="btn ia a" id="again" type="button" style="--d:1s">Ia-o de la capăt</button>`,{conf:true});
+
+// ---- player ----
+const frame=document.getElementById('frame'),stage=document.getElementById('stage'),bars=document.getElementById('bars'),chap=document.getElementById('chap'),pop=document.getElementById('pop');
+stage.innerHTML=S.map(s=>`<section class="s ${s.cls}" style="${s.style}" aria-hidden="true">${s.html}</section>`).join('');
+const els=[...stage.children];
+bars.innerHTML=CH.map(()=>'<i><b></b></i>').join('');
+const fit=()=>{const vw=innerWidth,vh=innerHeight,mob=vw<600;let w,h;
+ if(mob){w=vw;h=vh}else{h=Math.min(vh-32,940);w=Math.min(h*9/16,vw-140);h=Math.min(h,w*16/9)}
+ frame.style.width=w+'px';frame.style.height=h+'px';frame.classList.toggle('full',mob);
+ const r=document.documentElement.style;r.setProperty('--u',w/540);r.setProperty('--h',h+'px');r.setProperty('--w',w+'px')};
+addEventListener('resize',fit);fit();
+const U=()=>frame.clientWidth/540;
+let cur=-1;
+const ease=x=>1-(1-x)**3;
+function count(el){const n=+el.dataset.n,d=+el.dataset.d*1000,t0=performance.now()+d;const step=t=>{const x=Math.min(1,Math.max(0,(t-t0)/1100));el.textContent=Math.round(n*ease(x));if(x<1&&el.closest('.on'))requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const load=j=>els[j]&&els[j].querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
+function show(i){i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;
+ const back=i<cur;pop.hidden=true;
+ if(cur>=0){const o=els[cur];o.classList.remove('on','bk');o.setAttribute('aria-hidden','true');
+  if(!reduce){o.classList.add('leave');o.classList.toggle('bk',back);clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('leave','bk'),600)}
+  if(S[cur].kind==='game')stopGame()}
+ cur=i;const e=els[i];clearTimeout(e._t);e.classList.remove('leave');
+ for(let j=i;j<=i+3;j++)load(j);
+ e.classList.toggle('bk',back);void e.offsetWidth;e.classList.add('on');e.removeAttribute('aria-hidden');
+ if(!reduce)e.querySelectorAll('[data-n]').forEach(m=>m.dataset.d&&count(m));
+ const c=S[i].ch,inCh=S.map((s,k)=>k).filter(k=>S[k].ch===c),pos=inCh.indexOf(i)+1;
+ [...bars.children].forEach((b,k)=>b.firstChild.style.width=(k<c?100:k>c?0:pos/inCh.length*100)+'%');
+ chap.textContent=i?CH[c]:'';
+ if(S[i].conf&&!reduce)setTimeout(confetti,250);
+ if(S[i].kind==='game')startGame(e);
+}
+const next=()=>show(cur+1),prev=()=>show(cur-1);
+let sx=null;
+frame.addEventListener('pointerdown',e=>{sx=e.target.closest('.ia,#pop')?null:e.clientX});
+frame.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;
+ if(Math.abs(dx)>40){dx<0?next():prev();return}
+ const r=frame.getBoundingClientRect();(e.clientX-r.left<r.width*.3)?prev():next()});
+document.getElementById('prev').addEventListener('click',prev);
+document.getElementById('next').addEventListener('click',next);
+addEventListener('keydown',e=>{if(e.key==='Escape'){pop.hidden=true;return}
+ if(e.target.closest('button,[role=button]'))return;
+ if(['ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();next()}if(e.key==='ArrowLeft')prev()});
+
+// ---- tilt (mouse, telefon înclinat, sau o mișcare lentă când nu atinge nimeni) ----
+let gx=0,gy=0,tx=0,ty=0,lastIn=-1e9;
+frame.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=frame.getBoundingClientRect();gx=((e.clientX-r.left)/r.width-.5)*2;gy=((e.clientY-r.top)/r.height-.5)*2;lastIn=performance.now()});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gx=Math.max(-1,Math.min(1,e.gamma/25));gy=Math.max(-1,Math.min(1,(e.beta-45)/25));lastIn=performance.now()});
+if(!reduce)(function loop(t){if(t-lastIn>2500){gx=Math.sin(t/1500)*.4;gy=Math.cos(t/1900)*.3}
+ tx+=(gx-tx)*.08;ty+=(gy-ty)*.08;const e=els[cur];if(e){e.style.setProperty('--tx',tx.toFixed(3));e.style.setProperty('--ty',ty.toFixed(3))}
+ requestAnimationFrame(loop)})(0);
+
+// ---- interacțiuni ----
+stage.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('.go')){next();return}
+ if(t.closest('#again')){show(0);return}
+ const o=t.closest('.opt');if(o){const q=o.closest('.quiz');if(q.classList.contains('done'))return;q.classList.add('done');
+  const ok=+q.dataset.ok,i=+o.dataset.i,rv=q.querySelector('.reveal');
+  q.querySelectorAll('.opt')[ok].classList.add('ok');if(i!==ok)o.classList.add('no');
+  rv.textContent=i===ok?rv.dataset.yes:rv.dataset.no;rv.classList.add('show');if(i===ok&&!reduce)confetti();return}
+ const f=t.closest('.flip');if(f){f.classList.toggle('flipped');if(f.classList.contains('flipped')&&!f._c){f._c=1;if(!reduce)setTimeout(confetti,350)}return}
+ const st=t.closest('.stack');if(st){if(st._busy)return;const figs=st.querySelectorAll('.pol'),top=figs[figs.length-1],cap=st.parentNode.querySelector('.scap');
+  st._busy=1;top.classList.add('fly');
+  setTimeout(()=>{st.insertBefore(top,st.firstChild);top.classList.remove('fly');const nt=st.querySelectorAll('.pol');const nw=nt[nt.length-1];
+   const n=(+cap.dataset.n+1)%figs.length;cap.dataset.n=n;st.querySelector('.cnt').textContent=`${n+1} / ${figs.length}`;
+   cap.textContent=nw.dataset.cap;cap.classList.remove('pop');void cap.offsetWidth;cap.classList.add('pop');st._busy=0},reduce?0:420);return}
+ const c=t.closest('.chip');if(c){openKid(c.dataset.k);return}
+ const h=t.closest('.heart');if(h){hearts(h);return}
+});
+stage.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('flip')){e.preventDefault();e.target.click()}});
+pop.addEventListener('click',()=>pop.hidden=true);
+function openKid(k){const rs=of(k),[bg,fg]=col(rs[0][1]),med=rs.filter(r=>r[5]>=1&&r[5]<=3).length,best=rs.filter(r=>r[5]).sort((a,b)=>a[5]-b[5])[0];
+ pop.querySelector('.pc').style.cssText=`background:${bg};color:${fg}`;
+ pop.querySelector('.pc').innerHTML=`<div class="lab">Sezonul 2026</div><h2 style="font-size:calc(var(--u)*44px)">${k}</h2><div class="nums" style="margin:0"><div><b style="font-size:calc(var(--u)*72px)">${rs.filter(r=>r[5]===1).length}</b><span>${rs.filter(r=>r[5]===1).length===1?'loc 1':'locuri 1'}</span></div><div><b style="font-size:calc(var(--u)*72px)">${med}</b><span>${med===1?'podium':'podiumuri'}</span></div></div>${best?`<div class="det"><b>Cel mai bun rezultat: locul ${best[5]}</b><br>${where(best)}</div>`:'<div class="det"><b>Primul an de turnee.</b> Medalia e pe drum.</div>'}<div class="hint">Atinge oriunde ca să închizi</div>`;
+ pop.hidden=false}
+let hn=0;function hearts(btn){hn++;btn.parentNode.querySelector('.hc').textContent=hn===1?'O inimioară trimisă clubului!':`${hn} inimioare trimise clubului!`;
+ if(reduce)return;const fr=frame.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ for(let k=0;k<7;k++){const d=document.createElement('div');d.className='fh';d.innerHTML=HEART;
+  d.style.cssText=`left:${br.left-fr.left+br.width*(.2+Math.random()*.6)}px;top:${br.top-fr.top}px;color:${['#e5484d','#e86a8a','#f6b11a','#fff'][k%4]};--x:${(Math.random()-.5)*160}px;--rot:${(Math.random()-.5)*60}deg;animation-delay:${k*.08}s`;
+  frame.appendChild(d);setTimeout(()=>d.remove(),2800)}}
+
+// ---- panou cu poze: drag ----
+stage.addEventListener('pointerdown',e=>{const p=e.target.closest('.bp');if(!p)return;e.preventDefault();
+ const b=p.parentNode.getBoundingClientRect(),r=p.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
+ p.style.zIndex=++Z;p.classList.add('lift');p.setPointerCapture(e.pointerId);
+ const mv=ev=>{p.style.left=(ev.clientX-b.left-ox)+'px';p.style.top=(ev.clientY-b.top-oy)+'px'};
+ const up=()=>{p.classList.remove('lift');p.removeEventListener('pointermove',mv);p.removeEventListener('pointerup',up);p.removeEventListener('pointercancel',up)};
+ p.addEventListener('pointermove',mv);p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up)});
+let Z=100;
+
+// ---- jocul cu mingi ----
+let G=null;
+const MSG=[[0,'Atinge mingile cât sar. Câte poți?'],[5,'Bun început!'],[12,'Foarte bine!'],[25,'Ce reflexe!'],[40,'Campion la lovit mingi!']];
+function startGame(sl){const ar=sl.querySelector('.arena'),sc=sl.querySelector('.score'),msg=sl.querySelector('.gmsg');
+ if(!ar._b){ar._b=['#d6ea3a','#d6ea3a','#f6b11a','#e86a8a'].map(c=>{const d=document.createElement('div');d.className='gb';d.innerHTML=ball(c);ar.appendChild(d);return {d,x:0,y:0,vx:0,vy:0,a:0}});ar._s=0}
+ const W=ar.clientWidth,H=ar.clientHeight,u=U(),sz=92*u;
+ ar._b.forEach((b,i)=>{b.x=(i+.5)*W/4-sz/2;b.y=rnd()*H*.3;b.vx=(rnd()-.5)*6*u;b.vy=0});
+ const hit=e=>{const g=e.target.closest('.gb');if(!g)return;e.preventDefault();const b=ar._b.find(b=>b.d===g);
+  b.vy=-(15+Math.random()*6)*u;b.vx=(Math.random()-.5)*12*u;ar._s++;sc.textContent=ar._s;
+  const m=MSG.filter(x=>ar._s>=x[0]).pop();msg.textContent=m[1];
+  g.classList.remove('hit');void g.offsetWidth;g.classList.add('hit');
+  const pl=document.createElement('div');pl.className='plus';pl.textContent='+1';pl.style.left=(b.x+sz*.3)+'px';pl.style.top=b.y+'px';ar.appendChild(pl);setTimeout(()=>pl.remove(),900)};
+ ar.onpointerdown=hit;
+ let last=performance.now();
+ const step=t=>{const k=Math.min(3,(t-last)/16.7);last=t;const W=ar.clientWidth,H=ar.clientHeight;
+  for(const b of ar._b){b.vy+=.55*u*k;b.x+=b.vx*k;b.y+=b.vy*k;b.a+=b.vx*2*k;
+   if(b.x<0){b.x=0;b.vx=Math.abs(b.vx)}if(b.x>W-sz){b.x=W-sz;b.vx=-Math.abs(b.vx)}
+   if(b.y>H-sz){b.y=H-sz;b.vy=-Math.max(Math.abs(b.vy)*.72,9*u);b.vx*=.95}
+   if(b.y<-sz*2)b.vy=Math.abs(b.vy)*.3;
+   b.d.style.transform=`translate(${b.x}px,${b.y}px) rotate(${b.a}deg)`}
+  G=requestAnimationFrame(step)};
+ if(reduce){ar._b.forEach(b=>b.d.style.transform=`translate(${b.x}px,${H-sz}px)`);return}
+ G=requestAnimationFrame(step)}
+function stopGame(){cancelAnimationFrame(G);G=null}
+
+// ---- confetti ----
+const cv=document.getElementById('conf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(){const w=cv.width=frame.clientWidth*devicePixelRatio,h=cv.height=frame.clientHeight*devicePixelRatio;
+ const C=['#f6b11a','#d6ea3a','#e5484d','#f28c28','#2f8f4e','#ffffff','#1f4aa8'];
+ for(let k=0;k<150;k++){const ballish=k%9===0;parts.push({x:w*(.2+Math.random()*.6),y:h*.35,vx:(Math.random()-.5)*w*.025,vy:-(Math.random()*h*.022+h*.008),g:h*.0009,s:(6+Math.random()*8)*devicePixelRatio,c:ballish?'#d6ea3a':C[k%C.length],b:ballish,a:Math.random()*6,va:(Math.random()-.5)*.3,life:0})}
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+ parts=parts.filter(p=>p.life<170&&p.y<cv.height+40);
+ for(const p of parts){p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
+  if(p.b){cx.beginPath();cx.arc(0,0,p.s*.7,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=p.s*.15;cx.beginPath();cx.arc(-p.s*.9,0,p.s*.7,-.9,.9);cx.stroke()}
+  else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+ raf=parts.length?requestAnimationFrame(tick):0}
+show(0);
+}
+</script>
+</body>
+</html>
