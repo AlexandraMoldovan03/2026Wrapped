@@ -114,8 +114,8 @@ button.ia,.btn{font:800 calc(var(--u)*22px) A,sans-serif;border:0;cursor:pointer
 @keyframes plus{to{transform:translateY(calc(var(--u)*-90px));opacity:0}}
 .score{font-weight:900;font-size:calc(var(--u)*80px);line-height:.9}
 /* chips + popup */
-.chips{display:flex;flex-wrap:wrap;gap:calc(var(--u)*9px)}
-.chip{padding:calc(var(--u)*10px) calc(var(--u)*15px)!important;border-radius:999px;font-size:calc(var(--u)*20px)!important;min-height:0!important;transition:transform .15s}
+.chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:calc(var(--u)*7px);overflow-y:auto;min-height:0;flex:0 1 auto;padding-bottom:4px}
+.chip{padding:calc(var(--u)*7px) calc(var(--u)*12px)!important;border-radius:999px;font-size:calc(var(--u)*16.5px)!important;min-height:0!important;transition:transform .15s}
 .chip:hover{transform:translateY(-3px) rotate(-2deg)}
 #pop{position:absolute;inset:0;z-index:8;background:rgba(10,8,6,.6);display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*30px);cursor:pointer}
 #pop[hidden]{display:none}
@@ -224,6 +224,7 @@ const R=[
 ['Rafael Teodorescu','portocaliu','Cupa Panalim','',11,4],
 ['Eva Furdui','roșu','Cupa Tenis Sun','Alba Iulia',12,2],
 ['Maria Paul','roșu','Cupa Tenis Sun','Alba Iulia',12,3],
+['Timotei Tonea','','Cupa Tenis Sun','Alba Iulia',12,4],
 ['Miruna Morar','portocaliu','Cupa Tenis Sun','Alba Iulia',12,1],
 ['Irenne Poptean','portocaliu','Cupa Tenis Sun','Alba Iulia',12,2],
 ['Eduard Casian Maier','portocaliu','Cupa Tenis Sun','Alba Iulia',12,1],
@@ -262,7 +263,7 @@ R.push(
 const COL={roșu:['#e5484d','#fff','#ff7a7e'],portocaliu:['#f28c28','#1a1613','#ffb35c'],verde:['#2f8f4e','#fff','#6fd08c'],galben:['#f5d90a','#1a1613','#fff07a']};
 const col=c=>COL[c]||['#1f4aa8','#fff','#d6ea3a'];
 const kids=[...new Set(R.map(r=>r[0]))];
-const EXTRA={'Mircea Plopeanu':'','Miruna Drăgoi':'','Timotei Tonea':'Cel mai bun rezultat: locul 4'};
+const EXTRA={'Mircea Plopeanu':'','Miruna Drăgoi':'','Mara Țâmpea':'Naționale pe echipe U18','Henrietta Muntean':'Naționale pe echipe U18'};
 const of=k=>R.filter(r=>r[0]===k);
 const where=r=>[r[2],r[3],r[4]?LUNI[r[4]-1]:''].filter(Boolean).join(' · ');
 const place=p=>p?`Locul ${p}`:p===0?'Pe teren':'Turneu FRT';
@@ -435,9 +436,9 @@ stage.addEventListener('click',e=>{const t=e.target;
 });
 stage.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('flip')){e.preventDefault();e.target.click()}});
 pop.addEventListener('click',()=>pop.hidden=true);
-function openKid(k){const rs=of(k),[bg,fg]=col(rs[0]?.[1]),med=rs.filter(r=>r[5]>=1&&r[5]<=3).length,best=rs.filter(r=>r[5]).sort((a,b)=>a[5]-b[5])[0];
+function openKid(k){const rs=of(k),[bg,fg]=col(rs[0]?.[1]),tops=rs.filter(r=>r[5]>=1).sort((a,b)=>a[5]-b[5]||b[4]-a[4]).slice(0,3);
  pop.querySelector('.pc').style.cssText=`background:${bg};color:${fg}`;
- pop.querySelector('.pc').innerHTML=`<div class="lab">Sezonul 2026</div><h2 style="font-size:calc(var(--u)*44px)">${k}</h2>${rs.length?`<div class="nums" style="margin:0"><div><b style="font-size:calc(var(--u)*72px)">${rs.filter(r=>r[5]===1).length}</b><span>${rs.filter(r=>r[5]===1).length===1?'loc 1':'locuri 1'}</span></div><div><b style="font-size:calc(var(--u)*72px)">${med}</b><span>${med===1?'podium':'podiumuri'}</span></div></div>`:''}${best?`<div class="det"><b>Cel mai bun rezultat: locul ${best[5]}</b><br>${where(best)}</div>`:rs.length?'<div class="det"><b>Primul an de turnee.</b> Medalia e pe drum</div>':`<div class="det"><b>${EXTRA[k]||'Parte din echipa Tenis Club Sun'}</b></div>`}<div class="hint">Atinge oriunde ca să închizi</div>`;
+ pop.querySelector('.pc').innerHTML=`<div class="lab">Sezonul 2026</div><h2 style="font-size:calc(var(--u)*44px)">${k}</h2>${tops.length?`<div class="det"><b>${tops.length>1?'Cele mai bune rezultate':'Cel mai bun rezultat'}</b></div><div class="rows" style="text-align:left">${tops.map(r=>`<div style="background:rgba(0,0,0,.12);display:block;font-size:calc(var(--u)*19px)">Locul ${r[5]}<br><span style="font-weight:600;font-size:calc(var(--u)*16px)">${where(r)}</span></div>`).join('')}</div>`:`<div class="det"><b>${EXTRA[k]||'Un an cu multe meciuri, multă muncă și mult curaj'}</b></div>`}<div class="hint">Atinge oriunde ca să închizi</div>`;
  pop.hidden=false}
 let hn=0;function hearts(btn){hn++;btn.parentNode.querySelector('.hc').textContent=hn===1?'O inimioară trimisă clubului!':`${hn} inimioare trimise clubului!`;
  if(reduce)return;const fr=frame.getBoundingClientRect(),br=btn.getBoundingClientRect();
